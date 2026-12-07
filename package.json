@@ -1,0 +1,88 @@
+{
+  "name": "polytoon",
+  "version": "0.1.0",
+  "description": "Procedural low-poly toon models for three.js (people, spaceships, islands, retro-futuristic tech props) with inverted-hull outlines that survive GLB export to Blender, Godot and Unity.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pedro Benitah",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pedro-Benitah/polytoon.git"
+  },
+  "homepage": "https://pedro-benitah.github.io/polytoon/",
+  "bugs": "https://github.com/Pedro-Benitah/polytoon/issues",
+  "keywords": [
+    "three.js",
+    "threejs",
+    "low-poly",
+    "procedural-generation",
+    "toon",
+    "outline",
+    "inverted-hull",
+    "gltf",
+    "glb",
+    "blender",
+    "godot",
+    "unity"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./node": {
+      "types": "./src/exportar.d.mts",
+      "default": "./src/exportar.mjs"
+    },
+    "./nucleo": {
+      "types": "./src/nucleo.d.ts",
+      "default": "./src/nucleo.js"
+    },
+    "./pessoa": {
+      "types": "./src/pessoa.d.ts",
+      "default": "./src/pessoa.js"
+    },
+    "./objetos": {
+      "types": "./src/objetos.d.ts",
+      "default": "./src/objetos.js"
+    },
+    "./paletas": {
+      "types": "./src/paletas.d.ts",
+      "default": "./src/paletas.js"
+    }
+  },
+  "files": [
+    "src",
+    "adapters",
+    "scripts/escolher-motor.mjs"
+  ],
+  "bin": {
+    "polytoon-engine": "scripts/escolher-motor.mjs"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0 <1"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "contract": "node scripts/testar.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "samples": "node scripts/amostras.mjs",
+    "engine": "node scripts/escolher-motor.mjs",
+    "e2e": "node --test \"test/e2e/*.e2e.mjs\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "puppeteer-core": "^26.0.0",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}
