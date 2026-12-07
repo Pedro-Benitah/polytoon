@@ -1,0 +1,22 @@
+name: Bug report
+description: Something renders wrong, throws, or exports a broken GLB
+labels: [bug]
+body:
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The options you passed (for example `criarPessoa({ roupa: 'banho', semente: 4 })`) and what you did with the result.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+      description: A screenshot helps a lot for visual problems.
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: polytoon, three, Node or browser, and engine if the GLB is opened elsewhere.
+    validations: { required: true }
