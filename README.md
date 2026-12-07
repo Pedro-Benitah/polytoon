@@ -50,7 +50,7 @@ pose. The output is a normal `THREE.Group` you can animate, merge or export.
 ![Island with swimmers](docs/img/scene-island.jpg)
 ![Close-ups of faces and hairstyles](docs/img/faces.jpg)
 ![Easter eggs and scenes](docs/img/easter-eggs-scenes.jpg)
-![The live demo: island scene with draw-call and triangle counters](docs/img/demo.png)
+![The live demo: atompunk control room with draw-call and triangle counters](docs/img/demo.png)
 
 </details>
 

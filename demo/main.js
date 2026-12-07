@@ -86,7 +86,9 @@ function liberar(obj) {
 
 function enquadrar(obj) {
   const caixa = new THREE.Box3().setFromObject(obj); const tam = caixa.getSize(new THREE.Vector3()); const centro = caixa.getCenter(new THREE.Vector3());
-  const raio = Math.max(tam.x, tam.y, tam.z) * 0.5; const d = raio / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  // Encaixa a esfera envolvente nos dois campos de visão (cabe inteira, seja o modelo alto ou largo).
+  const raio = tam.length() / 2; const vfov = THREE.MathUtils.degToRad(camera.fov); const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
+  const d = Math.max(raio / Math.sin(vfov / 2), raio / Math.sin(hfov / 2));
   camera.position.copy(centro).add(new THREE.Vector3(0.55, 0.35, 1).normalize().multiplyScalar(d));
   camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix();
   controles.target.copy(centro); controles.update();
