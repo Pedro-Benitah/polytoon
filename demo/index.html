@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>polytoon — procedural low-poly toon models for three.js</title>
+  <meta name="description" content="Live demo of polytoon: procedural low-poly people, spaceships, islands and retro-futuristic tech props with inverted-hull outlines, generated in the browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 1 15 13H1z%22 fill=%22%23e8743b%22 stroke=%22%231d2733%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="palco" aria-label="3D viewport"></main>
+  <aside id="painel">
+    <header>
+      <h1>polytoon</h1>
+      <p>Everything below is generated in your browser from code: no model files are downloaded.
+        <a href="https://github.com/Pedro-Benitah/polytoon">Source on GitHub</a>.</p>
+    </header>
+
+    <label>Show
+      <select id="modo">
+        <option value="pessoa">Person</option>
+        <option value="objeto">Object</option>
+        <option value="cena">Scene</option>
+        <option value="multidao">Crowd (draw-call comparison)</option>
+      </select>
+    </label>
+
+    <fieldset data-modo="pessoa">
+      <legend>Person</legend>
+      <label>Body <select id="sexo"><option value="f">Feminine</option><option value="m">Masculine</option></select></label>
+      <label>Outfit <select id="roupa">
+        <option value="astronauta">Astronaut</option><option value="banho">Swimwear</option>
+        <option value="casual">Casual</option><option value="macacao">Jumpsuit</option></select></label>
+      <label>Swimwear style <select id="estilo"><option value="">default</option><option value="maio">swimsuit</option><option value="biquini">bikini</option><option value="sunga">trunks</option><option value="bermuda">board shorts</option></select></label>
+      <label>Hair <select id="cabelo">
+        <option value="coque">bun</option><option value="curto">short</option><option value="topete">quiff</option><option value="longo">long</option>
+        <option value="chanel">bob</option><option value="rabo">ponytail</option><option value="afro">afro</option><option value="careca">bald</option></select></label>
+      <label>Skin tone <input id="pele" type="range" min="0" max="6" value="2"></label>
+      <label>Pose <select id="pose">
+        <option value="aceno">wave</option><option value="repouso">rest</option><option value="A">A-pose</option><option value="apontar">point</option>
+        <option value="maosNaCintura">hands on hips</option><option value="sentado">sit</option><option value="digitar">type</option>
+        <option value="flutuar">float</option><option value="andar">walk (animated)</option></select></label>
+      <label>Visor <select id="visor"><option value="vidro">glass</option><option value="dourado">gold</option></select></label>
+    </fieldset>
+
+    <fieldset data-modo="objeto">
+      <legend>Object</legend>
+      <label>Model <select id="objeto">
+        <option value="foguete">Atompunk rocket</option><option value="disco">Flying saucer</option><option value="nave">Futuristic ship</option>
+        <option value="ilha">Tropical island</option><option value="computador">Retro computer</option><option value="console">Console</option>
+        <option value="painel">Wall panel</option><option value="rack">Server rack</option>
+        <option value="egg:pato">Easter egg: rubber duck</option><option value="egg:robo">Easter egg: tin robot</option>
+        <option value="egg:planeta">Easter egg: ringed planet</option><option value="egg:cristal">Easter egg: crystal</option>
+        <option value="egg:gato">Easter egg: cat</option><option value="egg:disco">Easter egg: mini saucer</option></select></label>
+      <label>Theme <select id="tema"><option value="atompunk">atompunk</option><option value="futurista">futuristic</option><option value="neon">neon</option></select></label>
+    </fieldset>
+
+    <fieldset data-modo="cena">
+      <legend>Scene</legend>
+      <label>Scene <select id="cena">
+        <option value="sala-atompunk">Atompunk control room</option><option value="sala-futurista">Futuristic control room</option>
+        <option value="ilha">Island with swimmers</option></select></label>
+    </fieldset>
+
+    <fieldset data-modo="multidao">
+      <legend>Crowd</legend>
+      <label>People <input id="qtd" type="range" min="10" max="120" step="10" value="60"> <output id="qtdTxt">60</output></label>
+      <label>Build mode <select id="modoMontagem">
+        <option value="normal">one material per part (default)</option>
+        <option value="corNoVertice">corNoVertice: shared materials</option>
+        <option value="fundido">fundido: one mesh per material</option></select></label>
+    </fieldset>
+
+    <label class="linha"><input id="contorno" type="checkbox" checked> Outline (inverted hull)</label>
+    <label>Seed <input id="semente" type="number" value="3" min="1" max="9999"></label>
+    <div class="botoes">
+      <button id="sortear" type="button">Random seed</button>
+      <button id="exportar" type="button">Download GLB</button>
+    </div>
+
+    <dl id="stats" aria-live="polite">
+      <dt>Draw calls</dt><dd id="sCalls">–</dd>
+      <dt>Triangles</dt><dd id="sTri">–</dd>
+      <dt>Build time</dt><dd id="sMs">–</dd>
+    </dl>
+  </aside>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
