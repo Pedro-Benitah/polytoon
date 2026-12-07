@@ -1,6 +1,6 @@
 {
   "name": "polytoon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Procedural low-poly toon models for three.js (people, spaceships, islands, retro-futuristic tech props) with inverted-hull outlines that survive GLB export to Blender, Godot and Unity.",
   "type": "module",
   "license": "MIT",

@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Seletor de kit/motor: olha o projeto (se houver) e o objetivo, e diz qual kit usar, por quê e os próximos comandos.
 //   node escolher-motor.mjs [--projeto <pasta>] [--objetivo web|app|jogo|mobile|vr|render|video|modelar|converter]
 //                           [--multidao <n>] [--json]
@@ -7,7 +8,7 @@ import path from 'node:path';
 
 const A = {}; const av = process.argv.slice(2);
 for (let i = 0; i < av.length; i++) { const k = av[i].replace(/^--/, ''); if (av[i + 1] && !av[i + 1].startsWith('--')) A[k] = av[++i]; else A[k] = true; }
-const KIT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
+const KIT = path.resolve(import.meta.dirname, '..');
 
 const IGNORAR = new Set(['node_modules', '.git', 'dist', 'build', 'Library', 'Temp', '.godot', 'data', 'worktrees', '.claude']);
 function varrer(raiz, prof = 3, out = []) {

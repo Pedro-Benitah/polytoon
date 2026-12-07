@@ -3,6 +3,14 @@
 All notable changes are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-07
+
+### Fixed
+- `npx polytoon-engine` printed nothing when polytoon was installed as a dependency: the bin script had no
+  shebang, so npm's command shim could not run it. Found by installing the package from GitHub after release.
+- The engine selector built its own path from `URL.pathname`, which breaks on folders with spaces (`%20`).
+- Demo: the camera now fits the bounding sphere in both fields of view, so tall models are not cropped.
+
 ## [0.1.0] - 2026-12-06
 
 First public release.
@@ -21,4 +29,5 @@ First public release.
   check, browser e2e of the demo.
 - Live demo on GitHub Pages.
 
+[0.1.1]: https://github.com/Pedro-Benitah/polytoon/releases/tag/v0.1.1
 [0.1.0]: https://github.com/Pedro-Benitah/polytoon/releases/tag/v0.1.0

@@ -30,3 +30,12 @@ test('seletor: Unity sem glTFast gera alerta', () => {
   const d = projeto({ 'ProjectSettings/ProjectVersion.txt': 'm_EditorVersion: 6000.0.30f1\n', 'Packages/manifest.json': '{"dependencies":{"com.unity.render-pipelines.universal":"17.0.3"}}' });
   try { assert.ok(rodar('--projeto', d).alertas.some((a) => a.includes('glTFast'))); } finally { fs.rmSync(d, { recursive: true, force: true }); }
 });
+test('o bin publicado tem shebang (sem ele o atalho do npm não executa no Windows)', () => {
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  for (const arq of Object.values(pkg.bin)) assert.match(fs.readFileSync(arq, 'utf8'), /^#!\/usr\/bin\/env node\r?\n/, arq);
+});
+test('seletor: funciona numa pasta com espaço no caminho', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'polytoon com espaço-'));
+  fs.writeFileSync(path.join(d, 'package.json'), JSON.stringify({ dependencies: { three: '0.187.0' } }));
+  try { const r = rodar('--projeto', d); assert.equal(r.kit, 'threejs'); assert.ok(fs.existsSync(r.onde), r.onde); } finally { fs.rmSync(d, { recursive: true, force: true }); }
+});
