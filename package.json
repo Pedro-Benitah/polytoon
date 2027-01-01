@@ -78,11 +78,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/three": "^0.187.0",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
-    "puppeteer-core": "^26.0.0",
-    "three": "^0.187.0",
-    "typescript": "^7.0.2"
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2"
   }
 }
